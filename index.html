@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator kodu HTML</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="header__title">Generator HTML</h1>
+            <div class="header__actions">
+                <div class="view-switch">
+                    <button class="view-switch__btn view-switch__btn--active" data-view="editor">Edycja</button>
+                    <button class="view-switch__btn" data-view="code">Kod HTML</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main content -->
+        <main class="main">
+            <!-- Toolbar -->
+            <div class="toolbar">
+                <button class="toolbar__btn toolbar__btn--primary" id="createRowBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    Stwórz sam
+                </button>
+                <button class="toolbar__btn toolbar__btn--secondary" id="templatesBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    Dodaj gotowca
+                </button>
+            </div>
+
+            <!-- Editor view -->
+            <div class="workspace" id="editorView">
+                <div class="canvas" id="canvas">
+                    <div class="canvas__empty">
+                        <p>Kliknij <strong>"Stwórz sam"</strong> aby dodać nowy wiersz</p>
+                        <p>lub <strong>"Dodaj gotowca"</strong> aby wybrać szablon</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Code view -->
+            <div class="workspace workspace--hidden" id="codeView">
+                <div class="code-output">
+                    <div class="code-output__header">
+                        <span>Wygenerowany kod HTML</span>
+                        <button class="code-output__copy" id="copyCodeBtn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            Kopiuj
+                        </button>
+                    </div>
+                    <pre class="code-output__code" id="generatedCode"></pre>
+                </div>
+            </div>
+        </main>
+
+        <!-- Settings panel -->
+        <aside class="settings-panel" id="settingsPanel">
+            <div class="settings-panel__header">
+                <h3 class="settings-panel__title" id="settingsTitle">Ustawienia</h3>
+                <button class="settings-panel__close" id="closeSettingsBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="settings-panel__content" id="settingsContent">
+                <!-- Dynamic content -->
+            </div>
+        </aside>
+
+        <!-- Templates panel -->
+        <aside class="templates-panel" id="templatesPanel">
+            <div class="templates-panel__header">
+                <h3 class="templates-panel__title">Gotowe szablony</h3>
+                <button class="templates-panel__close" id="closeTemplatesBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="templates-panel__content">
+                <div class="templates-section">
+                    <h4 class="templates-section__title">Układy</h4>
+                    <div class="templates-grid">
+                        <button class="template-card" data-template="one-column">
+                            <div class="template-card__preview template-card__preview--1col"></div>
+                            <span class="template-card__name">Jednokolumnowy</span>
+                        </button>
+                        <button class="template-card" data-template="two-column">
+                            <div class="template-card__preview template-card__preview--2col"></div>
+                            <span class="template-card__name">Dwukolumnowy</span>
+                        </button>
+                        <button class="template-card" data-template="three-column">
+                            <div class="template-card__preview template-card__preview--3col"></div>
+                            <span class="template-card__name">Trzykolumnowy</span>
+                        </button>
+                        <button class="template-card" data-template="image-text">
+                            <div class="template-card__preview template-card__preview--img-text"></div>
+                            <span class="template-card__name">Obrazek + tekst</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="templates-section">
+                    <h4 class="templates-section__title">Bloki treści</h4>
+                    <div class="templates-grid">
+                        <button class="template-card" data-template="feature-box">
+                            <div class="template-card__preview template-card__preview--box"></div>
+                            <span class="template-card__name">Box funkcji</span>
+                        </button>
+                        <button class="template-card" data-template="infobox">
+                            <div class="template-card__preview template-card__preview--banner"></div>
+                            <span class="template-card__name">Infobox</span>
+                        </button>
+                        <button class="template-card" data-template="text-block">
+                            <div class="template-card__preview template-card__preview--text"></div>
+                            <span class="template-card__name">Blok tekstowy</span>
+                        </button>
+                        <button class="template-card" data-template="full-image">
+                            <div class="template-card__preview template-card__preview--image"></div>
+                            <span class="template-card__name">Obrazek</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Overlay -->
+        <div class="overlay" id="overlay"></div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+
+</html>
